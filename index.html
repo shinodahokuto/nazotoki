@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>謎解きチャレンジ</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+      .card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: min(90%, 420px);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      input {
+        width: 100%;
+        padding: 0.8rem;
+        box-sizing: border-box;
+        margin-bottom: 0.8rem;
+      }
+      button {
+        width: 100%;
+        padding: 0.8rem;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .message {
+        margin-top: 0.8rem;
+        color: #dc2626;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>謎解き</h1>
+      <p>秘密の文字列を入力してください。</p>
+      <form id="answerForm">
+        <input id="answerInput" type="text" placeholder="例: secret" />
+        <button type="submit">送信</button>
+      </form>
+      <p id="message" class="message"></p>
+    </div>
+
+    <script>
+      const form = document.getElementById('answerForm');
+      const input = document.getElementById('answerInput');
+      const message = document.getElementById('message');
+      const correctAnswer = 'secret';
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const value = input.value.trim();
+
+        if (value === correctAnswer) {
+          window.location.href = 'second.html';
+        } else {
+          message.textContent = '不正解です。もう一度試してください。';
+        }
+      });
+    </script>
+  </body>
+</html>
